@@ -70,6 +70,8 @@ export default function SplitColumn(props: ISplitColumn) {
   } = getSplitContent(props);
   if (!hasImage && !hasText) return null;
   const vertical = options.layout === "vertical";
+  const hasTextBlock = hasTitle || hasTagLine || body.length > 0;
+  const buttonMargin = vertical ? undefined : hasTextBlock ? "mt-4" : "mt-2";
   const twoColumns = !vertical && hasImage && hasText;
   const color = stegaClean(colorVariant);
   const Heading = options.headingLevel;
@@ -162,7 +164,7 @@ export default function SplitColumn(props: ISplitColumn) {
             : undefined,
         )}
       >
-        {hasTitle || hasTagLine || body.length ? (
+        {hasTextBlock ? (
           <div
             className={cn(
               color === "primary" ? "text-background" : undefined,
@@ -202,7 +204,7 @@ export default function SplitColumn(props: ISplitColumn) {
           <div
             className={cn(
               "flex",
-              !vertical ? "mt-2" : undefined,
+              buttonMargin,
               vertical && options.stackAlign === "center"
                 ? "justify-center"
                 : undefined,
@@ -218,7 +220,7 @@ export default function SplitColumn(props: ISplitColumn) {
           </div>
         ) : hasLink && !isDesktopDownload ? (
           <Button
-            className={!vertical ? "mt-2" : undefined}
+            className={buttonMargin}
             variant={stegaClean(link?.buttonVariant)}
             asChild
           >

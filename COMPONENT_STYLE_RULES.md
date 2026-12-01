@@ -128,7 +128,8 @@ grid grid-cols-1 gap-6
 | `gap-10` | 2.5rem | Hero grid                      |
 | `gap-16` | 4rem   | XL split-row gaps              |
 | `mb-4`   | 1rem   | After tagLine, after title     |
-| `mt-2`   | 0.5rem | Button after body (split)      |
+| `mt-2`   | 0.5rem | Standalone horizontal Split Row button |
+| `mt-4`   | 1rem   | Horizontal Split Row button after text |
 | `mt-6`   | 1.5rem | Body after title (hero)        |
 | `mt-10`  | 2.5rem | Buttons after body (hero/cta)  |
 

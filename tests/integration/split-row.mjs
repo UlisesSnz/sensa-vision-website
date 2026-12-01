@@ -411,6 +411,26 @@ try {
             metrics.cases["vertical-cover"].paragraph.bottom,
         );
         assert.equal(await page.locator("a a, button a, a button").count(), 0);
+        const vision = page.getByTestId("vision-link");
+        const visionButton = await vision
+          .getByRole("link", { name: "Conocer Visión" })
+          .boundingBox();
+        near(
+          visionButton.y - metrics.cases["vision-link"].paragraph.bottom,
+          16,
+          "Horizontal link follows the paragraph with 16 px spacing",
+        );
+        assert.equal(
+          await page.getByTestId("text-only").getByRole("link").count(),
+          0,
+        );
+        assert.equal(
+          await page
+            .getByTestId("horizontal-link-only")
+            .getByRole("link")
+            .evaluate((link) => getComputedStyle(link).marginTop),
+          "8px",
+        );
         for (const layout of ["horizontal", "vertical"]) {
           const download = page
             .getByTestId(`desktop-${layout}`)
@@ -427,6 +447,17 @@ try {
           );
           const buttonBox = await download.boundingBox();
           const item = metrics.cases[`desktop-${layout}`];
+          near(
+            await download.evaluate((link) => {
+              const paragraph = link.closest("section[data-testid]").querySelector("p");
+              return (
+                link.getBoundingClientRect().top -
+                paragraph.getBoundingClientRect().bottom
+              );
+            }),
+            16,
+            `Desktop ${layout} button follows the paragraph with 16 px spacing`,
+          );
           if (layout === "horizontal" && width >= 1024) {
             near(
               item.text.top + item.text.height / 2,
@@ -497,6 +528,9 @@ try {
         near(anchorY, 80, "Anchor offset below sticky header");
         if (locale === "es") {
           if (width === 375 || width === 1280) {
+            await vision.screenshot({
+              path: `${output}/vision-link-${width}-${theme}.png`,
+            });
             for (const layout of ["horizontal", "vertical", "unavailable"]) {
               await page
                 .getByTestId(`desktop-${layout}`)

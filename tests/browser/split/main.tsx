@@ -52,6 +52,24 @@ const cases: Array<{ id: string; column: SplitColumnContent }> = [
     id: "horizontal-contain",
     column: { ...legacyColumn, imageFit: "contain" },
   },
+  {
+    id: "vision-link",
+    column: {
+      image: editorImage,
+      imageFit: "contain",
+      title: "Mide el impacto de tus mensajes",
+      body: [
+        splitParagraph(
+          "Descubre qué contenidos captan mayor atención y optimiza tu estrategia de comunicación.",
+        ),
+      ],
+      link: {
+        title: "Conocer Visión",
+        href: "/vision",
+        buttonVariant: "secondary",
+      },
+    },
+  },
   ...[false, true].flatMap((position) => [
     {
       id: `horizontal-design-${position ? "left" : "right"}`,
@@ -100,6 +118,7 @@ const cases: Array<{ id: string; column: SplitColumnContent }> = [
   { id: "image-only", column: { image: editorImage, imageFit: "contain" } },
   { id: "text-only", column: { title: "Solo texto", body: legacyColumn.body } },
   { id: "link-only", column: { layout: "vertical", link: legacyColumn.link } },
+  { id: "horizontal-link-only", column: { link: legacyColumn.link } },
   ...(["horizontal", "vertical"] as const).map((layout) => ({
     id: `desktop-${layout}`,
     column: {
