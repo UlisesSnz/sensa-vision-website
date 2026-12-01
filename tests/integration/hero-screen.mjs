@@ -200,18 +200,15 @@ async function visualMediaGap(page, media) {
   return mediaBox.y - Math.max(...actionBoxes.map((box) => box.y + box.height));
 }
 
-async function actionRhythm(page, media) {
+async function copyToActionGap(page) {
   const [copyBox, actionBox] = await Promise.all([
-    page.locator("[data-hero-content] p").first().boundingBox(),
+    page.locator("[data-hero-content] p").last().boundingBox(),
     page.getByRole("link", { name: "Explorar plantillas", exact: true }).boundingBox(),
   ]);
   if (!copyBox || !actionBox)
     throw new Error("Hero copy or action is not visible");
 
-  return {
-    copyToAction: actionBox.y - (copyBox.y + copyBox.height),
-    actionToMedia: await visualMediaGap(page, media),
-  };
+  return actionBox.y - (copyBox.y + copyBox.height);
 }
 
 async function verifySingleActionRhythm(page) {
@@ -223,6 +220,14 @@ async function verifySingleActionRhythm(page) {
     ["small", 320],
   ]) {
     await page.setViewportSize({ width, height: 850 });
+    for (const hero of [1, 2]) {
+      await page.goto(`${origin}/?hero=${hero}&layout=horizontal&cta=single`);
+      await page.getByRole("link", { name: "Explorar plantillas", exact: true }).waitFor();
+      assert(
+        Math.abs((await copyToActionGap(page)) - 32) < 1,
+        `Horizontal Hero ${hero} keeps 32 px between copy and action at ${width}px`,
+      );
+    }
     for (const contentWidth of ["default", "narrow"]) {
       const widthQuery = contentWidth === "narrow" ? "&contentWidth=narrow" : "";
       let classicRhythm;
@@ -234,7 +239,10 @@ async function verifySingleActionRhythm(page) {
           1,
           "The one-action fixture renders one CTA",
         );
-        const rhythm = await actionRhythm(page, media);
+        const rhythm = {
+          copyToAction: await copyToActionGap(page),
+          actionToMedia: await visualMediaGap(page, media),
+        };
         assert(
           Math.abs(rhythm.copyToAction - singleActionCopyGap) < 1,
           `One CTA stays ${singleActionCopyGap}px below the copy at ${width}px with ${contentWidth} copy`,

@@ -65,7 +65,12 @@ export default function HeroLayout({
           )}
           {title && <h1 className="mt-4 font-bold leading-[1.1]">{title}</h1>}
           {body && (
-            <div className="mt-6 text-lg leading-relaxed text-muted-foreground">
+            <div
+              className={cn(
+                styles.body,
+                "mt-6 text-lg leading-relaxed text-muted-foreground",
+              )}
+            >
               <PortableTextRenderer value={body} locale={locale} />
             </div>
           )}

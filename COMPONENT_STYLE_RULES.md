@@ -131,7 +131,10 @@ grid grid-cols-1 gap-6
 | `mt-2`   | 0.5rem | Standalone horizontal Split Row button |
 | `mt-4`   | 1rem   | Horizontal Split Row button after text |
 | `mt-6`   | 1.5rem | Body after title (hero)        |
-| `mt-10`  | 2.5rem | Buttons after body (hero/cta)  |
+| `mt-10`  | 2.5rem | Default ActionLinks top margin |
+
+Horizontal Hero 1 and Hero 2 use a 2rem gap between the body and action group.
+The body trims its final block's bottom margin when an action group follows.
 
 ---
 
