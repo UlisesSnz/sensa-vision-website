@@ -122,9 +122,8 @@ describe("SectionHeader optional links", () => {
       }),
     );
 
-    expect(titleOnly).toContain('class="text-3xl md:text-5xl"');
-    expect(titleOnly).not.toContain('class="text-3xl md:text-5xl mb-4"');
-    expect(withDescription).toContain('class="text-3xl md:text-5xl mb-4"');
+    expect(titleOnly).toContain('class="section-title"');
+    expect(withDescription).toContain('class="section-title mb-4"');
   });
 
   it.each([

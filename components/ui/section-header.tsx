@@ -84,7 +84,7 @@ export default function SectionHeader({
           {hasTitle && (
             <h2
               className={cn(
-                "text-3xl md:text-5xl",
+                "section-title",
                 titleNeedsMargin ? "mb-4" : undefined,
               )}
             >

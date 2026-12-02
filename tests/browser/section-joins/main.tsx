@@ -1,6 +1,9 @@
 import { createRoot } from "react-dom/client";
 import type { ComponentProps } from "react";
 
+import Cta1 from "@/components/ui/cta/cta-1";
+import FAQs from "@/components/ui/faqs";
+import FormEmailJs from "@/components/ui/forms/emailjs";
 import GridRow from "@/components/ui/grid/grid-row";
 import SectionHeader from "@/components/ui/section-header";
 import SplitRow from "@/components/ui/split/split-row";
@@ -121,6 +124,17 @@ const colorGrid = [
   grid({ colorVariant: "secondary" }),
 ] as [HeaderBlock, GridBlock];
 
+const faqHeader = sectionHeader({
+  title: "Preguntas frecuentes",
+  stackAlign: "center",
+});
+const faqBlock = {
+  _type: "faqs",
+  _key: "faqs",
+  colorVariant: "background",
+  padding: { top: false, bottom: false },
+} as const;
+
 createRoot(document.getElementById("root")!).render(
   <main>
     <HeaderGrid id="compact-grid" blocks={compactGrid} />
@@ -130,5 +144,31 @@ createRoot(document.getElementById("root")!).render(
     <HeaderSplit id="standard-bottom-split" blocks={standardBottomSplit} />
     <HeaderGrid id="cta-grid" blocks={ctaGrid} />
     <HeaderGrid id="color-grid" blocks={colorGrid} />
+    <section data-testid="faq-heading">
+      <SectionHeader {...faqHeader} locale={locale} />
+      <FAQs
+        {...faqBlock}
+        compactTop={getSectionJoinProps([faqHeader, faqBlock], 1, true).compactTop}
+        faqs={[
+          { _id: "registro", title: "¿Puede registrarse cualquier negocio?", body: [] },
+        ]}
+        locale={locale}
+      />
+    </section>
+    <section data-testid="related-headings">
+      <div style={{ maxWidth: 280 }}>
+        <SectionHeader title="Ágil y práctico para tu equipo de trabajo" />
+      </div>
+      <Cta1 title="Agrega contenido a tus pantallas" />
+      <FormEmailJs
+        title="Envía tus preguntas"
+        fields={[{ name: "email", label: "Correo electrónico", fieldType: "email" }]}
+      />
+      <SplitRow
+        splitColumns={[
+          { _key: "title", title: "Organiza tu equipo", headingLevel: "h2", layout: "vertical" },
+        ]}
+      />
+    </section>
   </main>,
 );

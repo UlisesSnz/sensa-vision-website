@@ -67,6 +67,13 @@
   }
 }
 
+@layer components {
+  .section-title {
+    /* Keep descenders inside the line box when another section starts below. */
+    @apply text-3xl md:text-5xl/[1.2];
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;

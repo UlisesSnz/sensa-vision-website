@@ -190,7 +190,7 @@ export default function SplitColumn(props: ISplitColumn) {
             {hasTitle ? (
               <Heading
                 className={cn(
-                  Heading === "h2" ? "text-3xl md:text-5xl" : "font-semibold",
+                  Heading === "h2" ? "section-title" : "font-semibold",
                   !vertical && body.length > 0 ? "mb-4" : undefined,
                 )}
               >

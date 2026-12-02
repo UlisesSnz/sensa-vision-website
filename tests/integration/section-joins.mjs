@@ -74,6 +74,19 @@ try {
             );
             return parseFloat(getComputedStyle(receiver.firstElementChild).paddingTop);
           };
+          const titleElements = document.querySelectorAll(
+            '[data-testid="faq-heading"] h2, [data-testid="related-headings"] h2',
+          );
+          const headings = Array.from(titleElements, (heading) => {
+            const { fontSize, lineHeight } = getComputedStyle(heading);
+
+            return {
+              title: heading.textContent,
+              fontSize: parseFloat(fontSize),
+              lineHeight: parseFloat(lineHeight),
+              height: heading.getBoundingClientRect().height,
+            };
+          });
 
           return {
             compactGrid: gap("compact-grid", ".border"),
@@ -83,6 +96,7 @@ try {
             standardBottomSplit: gap("standard-bottom-split", "h3"),
             ctaPaddingTop: paddingTop("cta-grid"),
             colorPaddingTop: paddingTop("color-grid"),
+            headings,
             overflow: document.documentElement.scrollWidth > innerWidth,
           };
         });
@@ -107,6 +121,23 @@ try {
         assert.equal(metrics.ctaPaddingTop, 0);
         assert.equal(metrics.colorPaddingTop, 0);
         assert.equal(metrics.overflow, false);
+        assert.equal(metrics.headings.length, 5);
+        const isDesktop = width >= 768;
+        const fontSize = isDesktop ? 48 : 30;
+        for (const heading of metrics.headings) {
+          assert.equal(heading.fontSize, fontSize);
+        }
+        const [faqHeading, wrappedHeading, ctaHeading, formHeading, splitHeading] = metrics.headings;
+        for (const heading of [faqHeading, wrappedHeading, splitHeading]) {
+          assert.equal(heading.lineHeight, isDesktop ? 57.6 : 36, heading.title);
+        }
+        assert.equal(ctaHeading.lineHeight, isDesktop ? 48 : 36, ctaHeading.title);
+        assert.equal(formHeading.lineHeight, isDesktop ? 48 : 36, formHeading.title);
+        near(faqHeading.height, faqHeading.lineHeight, "Single-line FAQ title");
+        assert.ok(wrappedHeading.height > wrappedHeading.lineHeight);
+        const faq = page.getByRole("button", { name: "¿Puede registrarse cualquier negocio?" });
+        await faq.click();
+        assert.equal(await faq.getAttribute("aria-expanded"), "true");
       }
     }
   }

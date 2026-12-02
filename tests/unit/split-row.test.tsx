@@ -74,7 +74,7 @@ describe("Split rendering and compatibility", () => {
     expect(html).toContain('height="1654"');
     expect(html).toContain('alt="' + editorImage.alt + '"');
     expect(html).toContain("object-contain block w-full h-auto");
-    expect(html).toContain("text-3xl md:text-5xl");
+    expect(html).toContain("section-title");
     expect(html).toContain("text-lg leading-relaxed");
     expect(html).toContain("gap-16 xl:gap-20");
     expect(html).not.toContain("lg:order-1");
