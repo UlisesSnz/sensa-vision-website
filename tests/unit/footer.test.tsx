@@ -80,6 +80,9 @@ describe("footer spacing", () => {
         for (const social of ["Facebook", "Instagram", "TikTok", "WhatsApp"]) {
           expect(html).toContain(`aria-label="${social}"`);
         }
+        expect(html).toContain(
+          '<a href="https://www.linkedin.com/company/sensa-vision/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"',
+        );
         output.push(footerClass(html));
       }
       expect(output[0]).toBe(output[1]);
