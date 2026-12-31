@@ -141,7 +141,7 @@ All environment variables:
 
 - `RESEND_API_KEY` - your RESEND api key for the newsletter form.
 
-- `RESEND_AUDIENCE_ID` - your RESEND audience id for the newsletter form to store contacts.
+- `RESEND_SEGMENT_ID` - the Resend segment that receives newsletter signups. Existing deployments can keep using `RESEND_AUDIENCE_ID` for the same segment.
 
 - `EMAILJS_SERVICE_ID` - your EmailJS service id for the reusable EmailJS form block.
 
