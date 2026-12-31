@@ -1,10 +1,10 @@
 # Sensa Vision website
 
-A Next.js 16.3 website with Tailwind CSS, shadcn/ui, and Sanity CMS with Live Editing.
+A Next.js 16.5 website with Tailwind CSS, shadcn/ui, and Sanity CMS with Live Editing.
 
 ## Runtime and package manager
 
-- Node.js `>=22.20 <23` (the repository `.nvmrc` pins `22.20.0`, required by a Sanity CLI dependency).
+- Node.js `>=22.24.0 <23` (the repository `.nvmrc` pins the Node 22 LTS security release `22.24.0`).
 - npm `10.9.3`, declared in `package.json` as the only supported package manager.
 
 Install and validate the project with:

@@ -22,7 +22,7 @@ Se corrigió además la salida de Draft Mode: ahora es un formulario GET sin pre
 
 ## Configuración por entorno
 
-Aplicación (Node 22.20 o compatible con `engines`):
+Aplicación (versión de Node indicada en `.nvmrc`):
 
 - `SANITY_REVALIDATE_TAGS_SECRET`: secreto privado, distinto en staging y producción.
 - `SANITY_SERVER_REVALIDATION_ENABLED`: `false` durante preparación; `true` después de verificar la función.
