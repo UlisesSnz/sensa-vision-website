@@ -1,5 +1,6 @@
 import { Mutation } from "@sanity/mutator";
-import { toMutationPatches, type FormPatch, type SanityDocument } from "sanity";
+import type { FormPatch, SanityDocument } from "sanity";
+import { toMutationPatches } from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy";
 import splitColumn from "@/sanity/schemas/blocks/split/split-column";
 import splitRow from "@/sanity/schemas/blocks/split/split-row";
 import gridCard from "@/sanity/schemas/blocks/grid/grid-card";
