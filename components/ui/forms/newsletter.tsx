@@ -65,11 +65,9 @@ export default function FormNewsletter({
     email: z
       .string()
       .min(1, {
-        message: formMessages.emailRequired,
+        error: formMessages.emailRequired,
       })
-      .email({
-        message: formMessages.invalidEmail,
-      }),
+      .pipe(z.email({ error: formMessages.invalidEmail })),
   });
 
   const form = useForm<z.infer<typeof formSchema>>({
