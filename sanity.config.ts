@@ -38,7 +38,7 @@ export default defineConfig({
     structureTool({ structure }),
     presentationTool({
       previewUrl: {
-        draftMode: {
+        previewMode: {
           enable: "/api/draft-mode/enable",
         },
       },

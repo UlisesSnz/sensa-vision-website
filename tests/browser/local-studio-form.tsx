@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { createClient } from "@sanity/client";
+import { createClient } from "test-studio-client";
 import { PerspectiveContext } from "sanity/_singletons";
 import {
   LayerProvider,
@@ -15,19 +15,10 @@ import {
 import { ToastProvider as StudioToastProvider } from "test-studio-toast";
 import "test-studio-style";
 import {
-  ChangeIndicatorsTracker,
   CopyPasteProvider,
-  createPatchChannel,
-  createWorkspaceFromConfig,
   FormBuilder,
-  LocaleProvider,
-  ResourceCacheProvider,
-  resolveInitialValueForType,
   SourceProvider,
-  useFormState,
   validateDocument,
-  WorkspaceProvider,
-  VirtualizerScrollInstanceProvider,
   type FormComponents,
   type SchemaTypeDefinition,
   type ObjectSchemaType,
@@ -37,6 +28,17 @@ import {
   type ValidationMarker,
   type Workspace,
 } from "sanity";
+import { resolveInitialValueForType } from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver";
+import {
+  ChangeIndicatorsTracker,
+  createPatchChannel,
+  createWorkspaceFromConfig,
+  LocaleProvider,
+  ResourceCacheProvider,
+  useFormState,
+  VirtualizerScrollInstanceProvider,
+  WorkspaceProvider,
+} from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy";
 import { applyEditorPatches } from "@/tests/fixtures/split-link-editor";
 
 export async function openLocalStudioForm(options: {
@@ -61,8 +63,7 @@ export async function openLocalStudioForm(options: {
     useProjectHostname: false,
     useCdn: false,
   });
-  // The app and Studio currently resolve separate @sanity/client versions.
-  // This client supplies the same public API and never connects to a real dataset.
+  // The fixture uses Studio's client at runtime. The app's client types may differ.
   const getClient = (() => client) as unknown as Workspace["getClient"];
   const workspace = await createWorkspaceFromConfig({
     name: "local-editor",
