@@ -68,6 +68,8 @@ const mediaLinks = [
   },
 ];
 
+const lottieAssetId = "file-1111111111111111111111111111111111111111-json";
+
 const mediaSchema = createSchema({
   name: "media-actions",
   types: [
@@ -101,9 +103,12 @@ const mediaSchema = createSchema({
 
 const workspace = {
   schema: mediaSchema,
-  getClient: () => {
-    throw new Error("Unexpected CMS access");
-  },
+  getClient: () => ({
+    fetch: async (_query: string, { id }: { id: string }) => {
+      if (id !== lottieAssetId) throw new Error("Unexpected CMS lookup");
+      return { mimeType: "application/json", extension: "json", originalFilename: "lottie.json" };
+    },
+  }),
 } as unknown as Workspace;
 
 async function validationPaths(blocks: object[]) {
@@ -444,7 +449,13 @@ describe("Video and Lottie editorial links", () => {
       {
         _type: "lottie-1",
         _key: "lottie",
-        lottieFile: { _type: "file", asset: { _ref: "file-lottie" } },
+        lottieFile: {
+          _type: "file",
+          asset: {
+            _type: "reference",
+            _ref: lottieAssetId,
+          },
+        },
         links: twoLinks,
       },
     ];

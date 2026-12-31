@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { createClient } from "@sanity/client";
+import { createClient } from "test-studio-client";
 import { PerspectiveContext } from "sanity/_singletons";
 import {
   LayerProvider,
@@ -63,8 +63,7 @@ export async function openLocalStudioForm(options: {
     useProjectHostname: false,
     useCdn: false,
   });
-  // The app and Studio currently resolve separate @sanity/client versions.
-  // This client supplies the same public API and never connects to a real dataset.
+  // The fixture uses Studio's client at runtime. The app's client types may differ.
   const getClient = (() => client) as unknown as Workspace["getClient"];
   const workspace = await createWorkspaceFromConfig({
     name: "local-editor",
