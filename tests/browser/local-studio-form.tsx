@@ -61,6 +61,7 @@ export async function openLocalStudioForm(options: {
     useProjectHostname: false,
     useCdn: false,
   });
+  const getClient = () => client;
   const workspace = await createWorkspaceFromConfig({
     name: "local-editor",
     title: "Local editor",
@@ -73,7 +74,7 @@ export async function openLocalStudioForm(options: {
       role: "administrator",
       roles: [{ name: "administrator", title: "Administrator" }],
     },
-    getClient: () => client,
+    getClient,
     schema: { types: options.types },
     form: { components: options.components },
   });

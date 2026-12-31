@@ -2,11 +2,11 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { codeSchema } from "@sanity/code-input";
 import {
   createSchema,
-  resolveInitialValueForType,
   validateDocument,
   type SanityDocument,
   type Workspace,
 } from "sanity";
+import { resolveInitialValueForType } from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver";
 
 import gridCard from "@/sanity/schemas/blocks/grid/grid-card";
 import blockContent from "@/sanity/schemas/blocks/shared/block-content";
