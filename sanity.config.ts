@@ -25,6 +25,10 @@ export default defineConfig({
   auth: {
     loginMethod: "token",
   },
+  document: {
+    // Keep new editorial comments visible if Studio is rolled back to v6.
+    comments: { legacy: true },
+  },
   // Add and edit the content schema in the './sanity/schema' folder
   schema,
   plugins: [

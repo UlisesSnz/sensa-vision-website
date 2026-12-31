@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { createClient } from "test-studio-client";
+import { createClient } from "@sanity/client";
 import { PerspectiveContext } from "sanity/_singletons";
 import {
   LayerProvider,
@@ -17,7 +17,6 @@ import "test-studio-style";
 import {
   CopyPasteProvider,
   FormBuilder,
-  SourceProvider,
   validateDocument,
   type FormComponents,
   type SchemaTypeDefinition,
@@ -26,7 +25,6 @@ import {
   type Path,
   type SanityDocument,
   type ValidationMarker,
-  type Workspace,
 } from "sanity";
 import { resolveInitialValueForType } from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver";
 import {
@@ -63,8 +61,6 @@ export async function openLocalStudioForm(options: {
     useProjectHostname: false,
     useCdn: false,
   });
-  // The fixture uses Studio's client at runtime. The app's client types may differ.
-  const getClient = (() => client) as unknown as Workspace["getClient"];
   const workspace = await createWorkspaceFromConfig({
     name: "local-editor",
     title: "Local editor",
@@ -77,7 +73,7 @@ export async function openLocalStudioForm(options: {
       role: "administrator",
       roles: [{ name: "administrator", title: "Administrator" }],
     },
-    getClient,
+    getClient: () => client,
     schema: { types: options.types },
     form: { components: options.components },
   });
@@ -194,45 +190,43 @@ export async function openLocalStudioForm(options: {
       <LayerProvider>
         <ToastProvider>
           <WorkspaceProvider workspace={workspace}>
-            <SourceProvider source={workspace.unstable_sources[0]}>
-              <LocaleProvider>
-                <StudioThemeProvider>
-                  <StudioLayerProvider>
-                    <ResourceCacheProvider>
-                      <ChangeIndicatorsTracker>
-                        <StudioToastProvider>
-                          <CopyPasteProvider>
-                            <VirtualizerScrollInstanceProvider
-                              scrollElement={document.documentElement}
-                              containerElement={{
-                                current: document.getElementById("root"),
+            <LocaleProvider>
+              <StudioThemeProvider>
+                <StudioLayerProvider>
+                  <ResourceCacheProvider>
+                    <ChangeIndicatorsTracker>
+                      <StudioToastProvider>
+                        <CopyPasteProvider>
+                          <VirtualizerScrollInstanceProvider
+                            scrollElement={document.documentElement}
+                            containerElement={{
+                              current: document.getElementById("root"),
+                            }}
+                          >
+                            <PerspectiveContext.Provider
+                              value={{
+                                selectedPerspective: "drafts",
+                                selectedPerspectiveName: undefined,
+                                selectedReleaseId: undefined,
+                                perspectiveStack: ["drafts"],
+                                excludedPerspectives: [],
+                                selectedVariants: [],
+                                selectedVariantNames: [],
+                                selectedVariantName: undefined,
+                                selectedVariant: undefined,
+                                bundle: "drafts",
                               }}
                             >
-                              <PerspectiveContext.Provider
-                                value={{
-                                  selectedPerspective: "drafts",
-                                  selectedPerspectiveName: undefined,
-                                  selectedReleaseId: undefined,
-                                  perspectiveStack: ["drafts"],
-                                  excludedPerspectives: [],
-                                  selectedVariants: [],
-                                  selectedVariantNames: [],
-                                  selectedVariantName: undefined,
-                                  selectedVariant: undefined,
-                                  bundle: "drafts",
-                                }}
-                              >
-                                <Editor />
-                              </PerspectiveContext.Provider>
-                            </VirtualizerScrollInstanceProvider>
-                          </CopyPasteProvider>
-                        </StudioToastProvider>
-                      </ChangeIndicatorsTracker>
-                    </ResourceCacheProvider>
-                  </StudioLayerProvider>
-                </StudioThemeProvider>
-              </LocaleProvider>
-            </SourceProvider>
+                              <Editor />
+                            </PerspectiveContext.Provider>
+                          </VirtualizerScrollInstanceProvider>
+                        </CopyPasteProvider>
+                      </StudioToastProvider>
+                    </ChangeIndicatorsTracker>
+                  </ResourceCacheProvider>
+                </StudioLayerProvider>
+              </StudioThemeProvider>
+            </LocaleProvider>
           </WorkspaceProvider>
         </ToastProvider>
       </LayerProvider>
