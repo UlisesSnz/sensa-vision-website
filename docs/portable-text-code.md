@@ -18,7 +18,7 @@ Lottie y Timeline reciben el contenido ya renderizado desde componentes de servi
 
 ## Validación reproducible
 
-Usar Node 22.20.0 o una versión del rango declarado, npm 10.9.3 y un navegador Edge instalado. `PLAYWRIGHT_MODULE_PATH` puede apuntar al `index.mjs` de una instalación disponible de Playwright.
+Usar la versión de Node indicada en `.nvmrc`, npm 10.9.3 y un navegador Edge instalado. `PLAYWRIGHT_MODULE_PATH` puede apuntar al `index.mjs` de una instalación disponible de Playwright.
 
 ```powershell
 npx sanity exec scripts/sanity-code-qa.mjs --with-user-token

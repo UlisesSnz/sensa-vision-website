@@ -60,7 +60,7 @@ in draft until explicit publication approval.
 
 ## Local regression checks
 
-Use Node `22.20.0` and npm `10.9.3`, as declared by the repository. After dependency
+Use the Node version in `.nvmrc` and npm `10.9.3`. After dependency
 installation, generate Next's local route/image declarations with `npx next typegen`,
 then run `npm run typecheck`, `npm run lint`, `npm run test:unit` and
 `npm run test:downloads`.
