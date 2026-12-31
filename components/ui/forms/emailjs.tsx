@@ -66,7 +66,7 @@ interface FormEmailJsProps {
   };
 }
 
-const emailValidator = z.string().email();
+const emailValidator = z.email();
 const phoneRegex = /^[0-9+()\-\s]{7,20}$/;
 const validFieldTypes: FormFieldType[] = ["text", "email", "tel", "textarea"];
 
@@ -94,7 +94,7 @@ function getFieldError(error: unknown): string | undefined {
 function buildFieldSchema(
   field: NormalizedFormEmailJsField,
   messages: FormEmailJsProps["formMessages"],
-): z.ZodType<string> {
+): z.ZodType<string, string> {
   const label = field.label || field.name;
 
   if (field.fieldType === "email") {
@@ -102,8 +102,8 @@ function buildFieldSchema(
       return z
         .string()
         .trim()
-        .min(1, { message: `${label} ${messages.required}` })
-        .email({ message: messages.invalidEmail });
+        .min(1, { error: `${label} ${messages.required}` })
+        .pipe(z.email({ error: messages.invalidEmail }));
     }
 
     return z
@@ -113,7 +113,7 @@ function buildFieldSchema(
         (value) =>
           value.length === 0 || emailValidator.safeParse(value).success,
         {
-          message: messages.invalidEmail,
+          error: messages.invalidEmail,
         },
       );
   }
@@ -123,15 +123,15 @@ function buildFieldSchema(
       return z
         .string()
         .trim()
-        .min(1, { message: `${label} ${messages.required}` })
-        .regex(phoneRegex, { message: messages.invalidPhone });
+        .min(1, { error: `${label} ${messages.required}` })
+        .regex(phoneRegex, { error: messages.invalidPhone });
     }
 
     return z
       .string()
       .trim()
       .refine((value) => value.length === 0 || phoneRegex.test(value), {
-        message: messages.invalidPhone,
+        error: messages.invalidPhone,
       });
   }
 
@@ -139,7 +139,7 @@ function buildFieldSchema(
     return z
       .string()
       .trim()
-      .min(1, { message: `${label} ${messages.required}` });
+      .min(1, { error: `${label} ${messages.required}` });
   }
 
   return z.string().trim();
@@ -220,7 +220,7 @@ export default function FormEmailJs({
   }, [fields]);
 
   const formSchema = useMemo(() => {
-    const shape: Record<string, z.ZodType<string>> = {};
+    const shape: Record<string, z.ZodType<string, string>> = {};
 
     normalizedFields.forEach((field) => {
       shape[field.name] = buildFieldSchema(field, formMessages);
