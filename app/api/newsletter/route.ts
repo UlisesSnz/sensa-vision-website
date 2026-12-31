@@ -1,4 +1,7 @@
 import { Resend } from "resend";
+import { z } from "zod";
+
+const payloadSchema = z.object({ email: z.email() });
 
 let resend: Resend | undefined;
 
@@ -7,22 +10,30 @@ function getResend() {
   return resend;
 }
 
-export const POST = async (request: Request) => {
-  const { email } = await request.json();
+function subscriptionError() {
+  return Response.json(
+    { error: "Error subscribing to updates" },
+    { status: 400 },
+  );
+}
 
-  // Create contact
+export const POST = async (request: Request) => {
+  const parsed = payloadSchema.safeParse(await request.json().catch(() => null));
+  const segmentId =
+    process.env.RESEND_SEGMENT_ID?.trim() || process.env.RESEND_AUDIENCE_ID?.trim();
+
+  if (!parsed.success || !segmentId) {
+    return subscriptionError();
+  }
+
   try {
-    await getResend().contacts.create({
-      email,
-      unsubscribed: false,
-      audienceId: process.env.RESEND_AUDIENCE_ID!,
+    const { data, error } = await getResend().contacts.create({
+      email: parsed.data.email,
+      segments: [{ id: segmentId }],
     });
 
-    return Response.json({ success: true });
+    return error || !data ? subscriptionError() : Response.json({ success: true });
   } catch {
-    return Response.json(
-      { error: "Error subscribing to updates" },
-      { status: 400 }
-    );
+    return subscriptionError();
   }
 };
