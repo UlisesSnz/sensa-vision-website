@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   createSchema,
-  resolveInitialValueForType,
   unset,
   validateDocument,
   type SanityDocument,
   type Workspace,
 } from "sanity";
+import { resolveInitialValueForType } from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver";
 import { getSplitContent, type SplitColumnContent } from "@/lib/split-content";
 import {
   applyEditorPatches,

@@ -16,8 +16,9 @@ import {
 } from "@portabletext/editor/plugins";
 import { defineTable } from "@portabletext/plugin-table";
 import { referenceContainers } from "@portabletext/plugin-table/ui";
-import { sanitySchemaDefinitionToPortableTextSchema } from "@portabletext/sanity-bridge";
+import { sanitySchemaToPortableTextSchema } from "@portabletext/sanity-bridge";
 import { ThemeProvider, studioTheme } from "@sanity/ui";
+import { createSchema, isArraySchemaType } from "sanity";
 import { tableContainers } from "@/sanity/components/portable-text-table";
 import blockContent from "@/sanity/schemas/blocks/shared/block-content";
 import tableSchema, {
@@ -38,12 +39,15 @@ import "./styles.css";
 const nativeTable = defineTable({
   containers: { ...referenceContainers, ...tableContainers },
 });
-const schemaDefinition = sanitySchemaDefinitionToPortableTextSchema(
-  blockContent,
-  {
-    types: [tableSchema, tableCellContent, codeSchema],
-  },
-);
+const sanitySchema = createSchema({
+  name: "portable-text-tables-qa",
+  types: [blockContent, tableSchema, tableCellContent, codeSchema],
+});
+const blockContentSchema = sanitySchema.get(blockContent.name);
+if (!blockContentSchema || !isArraySchemaType(blockContentSchema)) {
+  throw new Error("Expected a Portable Text array schema");
+}
+const schemaDefinition = sanitySchemaToPortableTextSchema(blockContentSchema);
 const storageKey = "sensa-portable-text-tables-local-qa";
 const initialValue = () => [
   tableParagraph("Antes de la tabla", "before"),

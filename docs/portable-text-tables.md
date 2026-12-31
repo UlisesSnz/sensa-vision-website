@@ -22,7 +22,7 @@ Las consultas existentes conservan íntegramente `body` y `excerpt`; no necesita
 
 ## Verificación automatizada
 
-Con Node 22 compatible con el requisito `>=22.20 <23`:
+Con la versión de Node indicada en `.nvmrc`:
 
 ```sh
 npm run check

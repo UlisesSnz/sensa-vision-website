@@ -4,7 +4,7 @@ A Next.js 16.5 website with Tailwind CSS, shadcn/ui, and Sanity CMS with Live Ed
 
 ## Runtime and package manager
 
-- Node.js `>=22.24.0 <23` (the repository `.nvmrc` pins the Node 22 LTS security release `22.24.0`).
+- Node.js `>=26.15.1 <27` (the repository `.nvmrc` pins the Node 26 LTS release `26.15.1`).
 - npm `10.9.3`, declared in `package.json` as the only supported package manager.
 
 Install and validate the project with:

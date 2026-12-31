@@ -138,6 +138,7 @@ export async function verifyStudio(context, origin, output) {
   assert.equal((await doc()).slides.length, 2);
 
   await editor.getByText(labels[0], { exact: true }).click();
+  await scene.waitFor();
   for (const label of additions)
     assert.equal(await scene.getByRole("option", { name: label, exact: true }).count(), 1);
   await scene.selectOption({ label: "Home" });
